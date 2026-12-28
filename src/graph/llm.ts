@@ -4,7 +4,8 @@ import {
   SystemMessage,
   type BaseMessage,
 } from '@langchain/core/messages';
-import { ChatGoogleGenerativeAI, ChatOpenAI } from '@langchain/google-genai';
+// import { ChatGoogleGenerativeAI, ChatOpenAI } from '@langchain/google-genai';
+import { ChatOpenAI } from '@langchain/openai';
 import {
   AnalysisResultSchema,
   type AnalysisResult,
