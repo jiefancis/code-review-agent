@@ -23,7 +23,7 @@ inputs:
   tele_api_key:
     description: 'dianxin API key (free tier works).'
     required: true
-  tele_base_url: 
+  tele_base_url:
     description: 'dianxin API base url (free tier works).'
     required: true
   max_files:
@@ -42,7 +42,7 @@ inputs:
     default: '4'
 runs:
   using: 'composite' # 复合 Action ； 把多个 step 打包成一个可复用的 Action  runs 下不再有 main / pre / post，而是必须提供一个 steps 数组。GitHub 会按顺序执行这些 step，效果等同于把这些 step 直接展开到调用方的 workflow 里
-  steps:x
+  steps:
     - uses: actions/setup-node@v4
       with:
         node-version: '20'
