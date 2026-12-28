@@ -38,7 +38,8 @@ if (!repo || !prNumberArg) {
 console.log('args--->', args);
 
 const githubToken = requireEnv('GITHUB_TOKEN');
-const geminiApiKey = requireEnv('GEMINI_API_KEY');
+const teleApiKey = requireEnv('TELE_API_KEY');
+const teleBaseUrl = requireEnv('TELE_BASE_URL');
 const maxFiles = parsePositiveIntEnv('MAX_FILES', DEFAULT_MAX_FILES);
 const reviewTimeoutMs = parsePositiveIntEnv(
   'REVIEW_TIMEOUT_MS',
@@ -52,7 +53,10 @@ const concurrency = parsePositiveIntEnv(
 const graph = buildReviewGraph({
   fetchDiff: { getPrDiff, getPrHeadSha, githubToken, maxFiles },
   fetchContext: { getFileContent, getRelatedContext, githubToken, concurrency },
-  analyze: { analyzeFile: createAnalyzeFile(geminiApiKey), concurrency },
+  analyze: {
+    analyzeFile: createAnalyzeFile(teleApiKey, { baseURL: teleBaseUrl }),
+    concurrency,
+  },
   deliverReview: post
     ? makePostReviewNode({
         postSummaryComment,
