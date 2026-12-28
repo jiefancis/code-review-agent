@@ -22,7 +22,7 @@ import { DEFAULT_MAX_FILES } from './graph/nodes/fetch_diff.js';
 import { DEFAULT_ANALYZE_CONCURRENCY } from './graph/nodes/analyze.js';
 import { ReviewTimeoutError, runWithTimeout } from './graph/timeout.js';
 
-const DEFAULT_REVIEW_TIMEOUT_MS = 300_000;
+const DEFAULT_REVIEW_TIMEOUT_MS = 1800_000;
 
 config();
 
