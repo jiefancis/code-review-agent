@@ -4,8 +4,8 @@ import {
   SystemMessage,
   type BaseMessage,
 } from '@langchain/core/messages';
-// import { ChatGoogleGenerativeAI, ChatOpenAI } from '@langchain/google-genai';
-import { ChatOpenAI } from '@langchain/openai';
+import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
+// import { ChatOpenAI } from '@langchain/openai';
 import {
   AnalysisResultSchema,
   type AnalysisResult,
@@ -22,7 +22,7 @@ export type AnalyzeFile = (
   params: AnalyzeFileParams,
 ) => Promise<AnalysisResult>;
 
-const DEFAULT_MODEL = 'Xing4.0-29B-A4B';
+const DEFAULT_MODEL = 'gemini-3.6-flash';
 
 /**
  * Builds the per-file analysis function used by the `analyze` node: one
@@ -34,20 +34,20 @@ export function createAnalyzeFile(
   apiKey: string,
   options: { model?: string; retry?: RetryOptions; baseURL?: string } = {},
 ): AnalyzeFile {
-  // const model = new ChatGoogleGenerativeAI({
-  //   apiKey,
-  //   model: options.model ?? DEFAULT_MODEL,
-  //   temperature: 0,
-  // });
-
-  const model = new ChatOpenAI({
+  const model = new ChatGoogleGenerativeAI({
+    apiKey,
     model: options.model ?? DEFAULT_MODEL,
-    temperature: 0.3,
-    configuration: {
-      baseURL: options.baseURL,
-      apiKey,
-    },
+    temperature: 0,
   });
+
+  // const model = new ChatOpenAI({
+  //   model: options.model ?? DEFAULT_MODEL,
+  //   temperature: 0.3,
+  //   configuration: {
+  //     baseURL: options.baseURL,
+  //     apiKey,
+  //   },
+  // });
   const structuredModel = model.withStructuredOutput(AnalysisResultSchema, {
     name: 'report_issues',
   });

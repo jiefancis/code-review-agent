@@ -21,4 +21,5 @@ jobs:
           pr_number: ${{ github.event.pull_request.number }} # 从 github.* 上下文取值的
           github_token: ${{ secrets.GITHUB_TOKEN }} # secrets.GITHUB_TOKEN 是特殊的保留名，GitHub 自动注入，不需要在settings.secret中定义
           tele_api_key: ${{ secrets.TELE_API_KEY }} # 从 Secrets 取
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }} # 从 Secrets 取
           tele_base_url: ${{ secrets.TELE_BASE_URL}}

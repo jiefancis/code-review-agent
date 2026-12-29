@@ -20,6 +20,9 @@ inputs:
       workflow-provided GITHUB_TOKEN secret is sufficient — no custom
       PAT needed — as long as the job grants pull-requests: write.
     required: true
+  gemini_api_key:
+    description: 'Google Gemini API key (free tier works).'
+    required: true
   tele_api_key:
     description: 'dianxin API key (free tier works).'
     required: true
@@ -58,5 +61,6 @@ runs:
         GITHUB_TOKEN: ${{ inputs.github_token }}
         TELE_API_KEY: ${{ inputs.tele_api_key }}
         TELE_BASE_URL: ${{ inputs.tele_base_url }}
+        GEMINI_API_KEY: ${{ inputs.gemini_api_key }} # 从 Secrets 取
         MAX_FILES: ${{ inputs.max_files }}
         CONCURRENCY: ${{ inputs.concurrency }}
