@@ -12,12 +12,14 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: ./
         with: # 把参数以 Action input 的形式传给 action.yml 里声明的 inputs; 在 Agent 代码内部，这些值通过 process.env.INPUT_REPO、process.env.INPUT_PR_NUMBER 等环境变量读取（GitHub 会把 input 名转成 INPUT_<大写> 注入环境）
-          repo: ${{ github.repository }}.
+          repo: ${{ github.repository }}
           pr_number: ${{ github.event.pull_request.number }} # 从 github.* 上下文取值的
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}. # 从 Secrets 取
+          github_token: ${{ secrets.GITHUB_TOKEN }} # secrets.GITHUB_TOKEN 是特殊的保留名，GitHub 自动注入，不需要在settings.secret中定义
+          tele_api_key: ${{ secrets.TELE_API_KEY }} # 从 Secrets 取
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }} # 从 Secrets 取
+          tele_base_url: ${{ secrets.TELE_BASE_URL}}
