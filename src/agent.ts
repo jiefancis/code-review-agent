@@ -39,6 +39,7 @@ console.log('args--->', args);
 
 const githubToken = requireEnv('GITHUB_TOKEN');
 const teleApiKey = requireEnv('TELE_API_KEY');
+const geminiApiKey = requireEnv('GEMINI_API_KEY');
 const teleBaseUrl = requireEnv('TELE_BASE_URL');
 const maxFiles = parsePositiveIntEnv('MAX_FILES', DEFAULT_MAX_FILES);
 const reviewTimeoutMs = parsePositiveIntEnv(
@@ -54,7 +55,8 @@ const graph = buildReviewGraph({
   fetchDiff: { getPrDiff, getPrHeadSha, githubToken, maxFiles },
   fetchContext: { getFileContent, getRelatedContext, githubToken, concurrency },
   analyze: {
-    analyzeFile: createAnalyzeFile(teleApiKey, { baseURL: teleBaseUrl }),
+    // analyzeFile: createAnalyzeFile(teleApiKey, { baseURL: teleBaseUrl }),
+    analyzeFile: createAnalyzeFile(geminiApiKey),
     concurrency,
   },
   deliverReview: post
